@@ -119,8 +119,8 @@ func (a Address) Empty() bool {
 }
 
 // Unmarshal unmarshals the cbor bytes into the address.
-func (a Address) Unmarshal(b []byte) error {
-	return cbor.DecodeInto(b, &a)
+func (a *Address) Unmarshal(b []byte) error {
+	return cbor.DecodeInto(b, a)
 }
 
 // Marshal marshals the address to cbor.

@@ -684,3 +684,17 @@ func TestSecp256k1Address(t *testing.T) {
 	assert.Equal(addr, maybe)
 
 }
+
+func TestAddressUnmarshal(t *testing.T) {
+	orig, err := NewIDAddress(1234)
+	assert.NoError(t, err)
+
+	var buf bytes.Buffer
+	err = orig.MarshalCBOR(&buf)
+	assert.NoError(t, err)
+
+	var decoded Address
+	err = decoded.Unmarshal(buf.Bytes())
+	assert.NoError(t, err)
+	assert.Equal(t, orig, decoded)
+}
